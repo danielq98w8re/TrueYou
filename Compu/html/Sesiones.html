@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenido | Tu espacio emocional</title>
+  <link rel="stylesheet" href="../general.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="" alt="Logo de la empresa">
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./profes.php">Inicio</a></li>
+        <li><a href="./Sesiones.html">Sesiones pendientes</a></li>
+        <li><a href="./TuHorario.php">Tu horario</a></li>
+      </ul>
+    </nav>
+  </header>
+<body>
+  <div class="container">
+    <h2>Citas Agendadas</h2>
+    <ul id="listaCitas"></ul>
+  </div>
+
+  <script>
+    let citas = JSON.parse(localStorage.getItem('citas')) || [];
+    let lista = document.getElementById('listaCitas');
+
+    if (citas.length === 0) {
+      lista.innerHTML = "<li>No hay citas agendadas.</li>";
+    } else {
+      citas.forEach(cita => {
+        let item = document.createElement('li');
+        item.innerHTML = `
+          <strong>${cita.nombre}</strong> - 
+          ${cita.dia}/${cita.mes}/${cita.anio} a las ${cita.hora}
+          ${cita.comentario ? `<br><em>${cita.comentario}</em>` : ""}
+        `;
+        lista.appendChild(item);
+      });
+    }
+  </script>
+</body>
+  <footer>
+    <p>&copy; 2025 TrueYou. Todos los derechos reservados.</p>
+  </footer>
+</body>
+<style>
+    /* ====== Estilos generales ====== */
+
+h2 {
+    margin-top: 50px;
+    text-align: center;
+}
+#listaCitas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 50px;
+}
+
+#listaCitas li {
+  background: #fff;
+  border-left: 6px solid #4a90e2;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#listaCitas li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+#listaCitas li strong {
+  font-size: 17px;
+  font-weight: bold;
+  color: #333;
+}
+
+#listaCitas li .detalles {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #555;
+}
+
+#listaCitas li .detalles span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#listaCitas li em {
+  font-size: 13px;
+  color: #777;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+</style>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar Disponibilidad</title>
+  <link rel="stylesheet" href="" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+   <header>
+    <div class="logo">
+        <img src="" alt="Logo de la empresa">
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./profes.html"><span class="nav-ic">🏠</span><span></span>Inicio</span></a></li>
+        <li><a href="./Sesiones.html"><span class="nav-ic">📅</span><span>Sesiones pendientes</span></a></li>
+        <li><a href="../index/ccomplu.html"><span class="nav-ic">🗓️</span><span>Agendar indisponibilidad</span></a></li>
+        <li><a href="./TuHorario.html"><span class="nav-ic">👤</span><span>Tu horario</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="container">
+    <h1>Agendar Indisponibles</h1>
+    <p>Selecciona los días en los que por A o B motivo, no estarás disponible:</p>
+
+    <form id="formulario">
+      <input type="date" id="fecha" required>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Días Agendados:</h2>
+    <ul id="lista-fechas"></ul>
+  </div>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const fechaInput = document.getElementById('fecha');
+    const listaFechas = document.getElementById('lista-fechas');
+    const fechasAgendadas = new Set();
+
+    formulario.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const fecha = fechaInput.value;
+
+      if (fecha && !fechasAgendadas.has(fecha)) {
+        fechasAgendadas.add(fecha);
+
+        const item = document.createElement('li');
+        item.innerHTML = `
+          ${new Date(fecha).toLocaleDateString()}
+          <span class="eliminar">❌</span>
+        `;
+
+        listaFechas.appendChild(item);
+        fechaInput.value = '';
+
+        item.querySelector('.eliminar').addEventListener('click', () => {
+          listaFechas.removeChild(item);
+          fechasAgendadas.delete(fecha);
+        });
+
+      } else if (fechasAgendadas.has(fecha)) {
+        alert("Esta fecha ya está agendada.");
+      }
+    });
+  </script>
+  <style>
+   

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenido | Tu espacio emocional</title>
+  <link rel="stylesheet" href="../general.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="" alt="Logo de la empresa">
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./profes.html">Inicio</a></li>
+        <li><a href="./Sesiones.html">Sesiones pendientes</a></li>
+        <li><a href="./ccomplu.html">Agendar indisponibilidad</a></li>
+        <li><a href="./TuHorario.html">Tu horario</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- Perfil -->
+    <div class="perfil">
+      <h2>Perfil</h2>
+      <img id="fotoPerfil" src="" alt="Foto de perfil">
+      <input type="file" id="inputFoto" accept="image/*">
+
+      <label>Nombre:</label>
+      <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+      <label>Descripción:</label>
+      <textarea id="descripcion" placeholder="Escribe una breve descripción"></textarea>
+
+      <button id="guardarPerfil">Guardar Perfil</button>
+    </div>
+
+    <hr>
+
+    <!-- Indisponibilidad -->
+      <h3>Horario de Atención</h3>
+        <label>Hora de inicio:</label>
+        <input type="time" id="horaInicio">
+        <label>Hora de fin:</label>
+        <input type="time" id="horaFin"><br><br>
+
+    <div class="indisponibilidad">
+      <h2>Días de disponibilidad</h2>
+      <div class="dias">
+        <label><input type="checkbox" value="Lunes"> Lunes</label>
+        <label><input type="checkbox" value="Martes"> Martes</label>
+        <label><input type="checkbox" value="Miércoles"> Miércoles</label>
+        <label><input type="checkbox" value="Jueves"> Jueves</label>
+        <label><input type="checkbox" value="Viernes"> Viernes</label>
+        <label><input type="checkbox" value="Sábado"> Sábado</label>
+        <label><input type="checkbox" value="Domingo"> Domingo</label>
+      </div>
+      <button id="guardarDias">Guardar Días</button>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- PERFIL ----
+    const nombreInput = document.getElementById('nombre');
+    const descripcionInput = document.getElementById('descripcion');
+    const fotoPerfil = document.getElementById('fotoPerfil');
+    const inputFoto = document.getElementById('inputFoto');
+
+    // Cargar datos guardados
+    window.addEventListener('load', () => {
+      const nombreGuardado = localStorage.getItem('perfil_nombre');
+      const descGuardada = localStorage.getItem('perfil_descripcion');
+      const fotoGuardada = localStorage.getItem('perfil_foto');
+      const diasGuardados = JSON.parse(localStorage.getItem('dias_indisponibles')) || [];
+
+      if (nombreGuardado) nombreInput.value = nombreGuardado;
+      if (descGuardada) descripcionInput.value = descGuardada;
+      if (fotoGuardada) fotoPerfil.src = fotoGuardada;
+
+      // Marcar días guardados
+      document.querySelectorAll('.dias input[type="checkbox"]').forEach(chk => {
+        if (diasGuardados.includes(chk.value)) chk.checked = true;
+      });
+    });
+
+    // Cambiar foto
+    inputFoto.addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          fotoPerfil.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Guardar perfil
+    document.getElementById('guardarPerfil').addEventListener('click', () => {
+      localStorage.setItem('perfil_nombre', nombreInput.value);
+      localStorage.setItem('perfil_descripcion', descripcionInput.value);
+      localStorage.setItem('perfil_foto', fotoPerfil.src);
+      alert('Perfil guardado');
+    });
+
+    // ---- DÍAS ----
+    document.getElementById('guardarDias').addEventListener('click', () => {
+      const diasSeleccionados = [];
+      document.querySelectorAll('.dias input[type="checkbox"]').forEach(chk => {
+        if (chk.checked) diasSeleccionados.push(chk.value);
+      });
+      localStorage.setItem('dias_indisponibles', JSON.stringify(diasSeleccionados));
+      alert('Días guardados');
+    });
+  </script>
+
+  <footer>
+    <p>&copy; 2025 TrueYou. Todos los derechos reservados.</p>
+  </footer>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f8fc;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2a6da0;
+}
+
+.perfil, .indisponibilidad {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background-color: #2a6da0;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1f5175;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#fotoPerfil {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 10px auto;
+  background-color: #ddd;
+}
+
+  </style>
+</body>
+</html>
